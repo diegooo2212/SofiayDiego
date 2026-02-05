@@ -1,0 +1,220 @@
+body, html {
+    margin: 0; /* Elimina el espacio por defecto en los bordes del navegador */
+    padding: 0; /* Elimina el relleno interno por defecto */
+    background-color: #F2E8D5;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+.navegacionBarra {
+    background-color: #200D02;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+    width: 100%; /* Ocupa todo el ancho disponible */
+    padding: 15px 50px;/* Agrega espacio interno (arriba/abajo y lados) */
+    box-sizing: border-box;/*Asegura que el padding no aumente el ancho total de la barra*/    
+    top: 0; /*La pega al inicio del techo de la pantalla */
+    display: flex;/*Activa el modo de caja flexible para alinear elementos */
+    justify-content: space-between; /*Empuja el logo a la izquierda y el menú a la derecha */
+    align-items: center; /*Centra verticalmente todos los elementos dentro de la barra */
+    position: fixed; /*Mantiene la barra fija en la parte superior al hacer scroll */
+    z-index: 1000; /* Pone la barra por encima de cualquier otra cosa en la página */
+}
+
+.seccionlogofecha {
+    display: flex;            /* Alinea el logo y la fecha en una sola fila */
+    align-items: center;      /* Centra ambos textos verticalmente */
+    gap: 20px;                /* Crea una separación de 20px entre el logo y la fecha */
+    color: white;           /* Color de texto blanco */
+}
+
+.logo {
+    font-size: 32px;          /* Tamaño grande para las iniciales D&S */
+    font-weight: 100;         /* Hace que la letra sea más delgada y fina */
+    border-right: 1px solid rgba(255, 255, 255, 0.4); /* Línea vertical divisoria tenue */
+    padding-right: 20px;      /* Espacio entre las iniciales y la línea divisoria */
+}
+
+.fecha {
+    font-size: 14px;          /* Tamaño más pequeño para la fecha */
+    font-style: italic;       /* Le da la inclinación elegante (cursiva) */
+}
+
+.menu a{
+    color: white;           /* Color de los links en blanco */
+    text-decoration: none;    /* Quita el subrayado automático de los enlaces */
+    margin-left: 30px;        /* Separa los enlaces entre sí */
+    font-size: 12px;          /* Tamaño de fuente pequeño para el menú */
+    letter-spacing: 2px;      /* Aumenta el espacio entre letras (estilo premium) */
+    font-weight: bold;        /* Hace que los links resalten un poco más */
+    padding-bottom: 3px;      /* Espacio inferior para cuando aparezca la línea al pasar el mouse */
+    transition: 0.3s;         /* Hace que cualquier cambio (como el color) sea suave */
+}
+
+.menu a:hover {
+    border-bottom: 1px solid white; /* Aparece una línea blanca debajo al pasar el cursor */
+    opacity: 0.8;             /* Reduce un poco la opacidad para dar feedback visual */
+}
+/*TERMINA BARRA DE NAVEGACIÓN*/
+
+/*1.*/
+.card {
+    text-align: center;
+    width: 90%;          /* Usamos porcentaje para que se vea bien en celulares */
+    max-width: 800px;    /* Pero que no pase de 800px en computadoras */
+    margin: 80px auto;   /* Más espacio arriba para que respire */
+}
+
+h1 {
+    padding-top: 10px;
+    font-size: 32px;     /* Más grande para que destaque */
+    letter-spacing: 5px; /* Estilo premium */
+    color: #200D02;      /* Usamos el mismo café de tu barra para que combine */
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 14px;
+    color: #555;         /* Un gris suave en lugar de blanco para que no se pierda */
+    margin-bottom: 20px;
+}
+
+.oracion {
+    font-size: 17px;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.4); /* Fondo blanco suave traslúcido */
+    border-radius: 20px;
+    text-align: center; /* Centrado se siente más íntimo para dedicatorias */
+    color: #333; /* Un gris muy oscuro para que sea fácil de leer */
+    font-style: italic; /* Le da el toque de "carta" */
+    line-height: 1.6;
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Bordecito elegante */
+}
+
+.contenedor-fotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px;           /* Más espacio entre las fotos */
+    padding: 20px 0;
+}
+
+.card-img {
+    width: 100%; 
+    height: 400px;       /* Un poco más altas para que luzcan */
+    object-fit: cover; 
+    border: 10px solid white; /* Borde tipo Polaroid */
+    border-radius: 15px;      /* Esquinas redondeadas suaves, no círculos totales */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Sombra para que floten */
+    transition: transform 0.3s ease;
+}
+
+.card-img:hover {
+    transform: scale(1.05); /* Efecto de zoom suave al pasar el mouse */
+}
+
+footer {
+    width: 100%;
+    background-color: #b84194c2; 
+    color: #F5F5F5;
+    padding: 20px 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row;      /* Pone las letras al costado */
+    align-items: center;      /* Centra verticalmente */
+    justify-content: center;   /* Centra horizontalmente el grupo */
+    gap: 40px;                /* Crea el espacio entre el copyright y el correo */
+    font-family: serif;
+    margin-top: 60px;
+}
+
+footer a {
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    transition: 0.3s;
+}
+
+footer a:hover {
+    border-bottom: 1px solid white;
+}
+
+/* AJUSTES PARA CELULARES (Pantallas menores a 768px) */
+@media (max-width: 768px) {
+    
+    /* 1. La barra de navegación: bajamos el padding para que no se amontone */
+    .card {
+        width: 100%;        /* Ocupa todo el ancho */
+        max-width: 100%;    /* Asegura que no se pase */
+        margin: 80px 0;     /* 80px arriba/abajo, 0 a los lados */
+        padding: 0 15px;    /* Un pequeño respiro de 15px a los lados para que no toque el borde del cristal */
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* ¡Esto centra todo el contenido hijo! */
+    }
+
+    .navegacionBarra {
+        padding: 10px 20px;
+        flex-direction: column; /* Ponemos el logo arriba y el menú abajo si es necesario */
+        gap: 10px;
+    }
+
+    .seccionlogofecha {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 5px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .logo {
+        border-right: none; /* Quitamos la línea vertical en celular */
+        font-size: 24px;
+    }
+
+    /* 2. El menú: más espacio entre enlaces para que sea fácil tocarlos con el dedo */
+    .menu {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .menu a {
+        margin: 0 10px;
+        font-size: 10px;
+    }
+
+    /* 3. Las fotos: ¡Súper importante! Pasamos de 2 columnas a 1 sola */
+    .contenedor-fotos {
+        grid-template-columns: 1fr; 
+        justify-items: center; /* Centra los elementos hijos horizontalmente */
+        width: 100%;
+        gap: 25px;
+        padding: 0;
+    }
+
+    .card-img {
+        width: 100%; 
+        max-width: 320px; /* Evita que la foto se vea GIGANTE en celulares anchos */
+        height: auto; /* Mantiene la proporción original de la foto */
+        margin: 0 auto; /* Centrado clásico */
+        display: block; /* Necesario para que el margin auto funcione */
+    }
+
+    /* 4. El texto: ajustamos el tamaño para que sea cómodo de leer */
+    h1 {
+        font-size: 26px;
+        margin-top: 40px;
+    }
+
+    .oracion {
+        font-size: 15px;
+        padding: 20px;
+    }
+
+    /* 5. Footer: lo ponemos en columna para que no se corte */
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
